@@ -74,3 +74,53 @@
   }).observe(document.documentElement, { childList: true, subtree: true });
   controlla();
 })();
+
+/* Pulsante "Attiva l'audio" sui video YouTube in testa alle schede (villaggi e viaggi).
+   Il sito li fa partire in muto e senza comandi: al clic il video riparte dall'inizio
+   con l'audio e con i comandi di YouTube. */
+(function () {
+  if (window.__ppvAudioVideo) return;
+  window.__ppvAudioVideo = true;
+
+  function video(radice, trovati) {
+    var nodi = radice.querySelectorAll("*");
+    for (var i = 0; i < nodi.length; i++) {
+      var n = nodi[i];
+      if (n.shadowRoot) video(n.shadowRoot, trovati);
+      if (n.tagName === "IFRAME" && /youtube(-nocookie)?\.com\/embed\//.test(n.src) && /[?&]mute=1/.test(n.src)) trovati.push(n);
+    }
+    return trovati;
+  }
+
+  function aggiungi(f) {
+    var box = f.parentElement;
+    if (!box || box.querySelector(".ppv-audio")) return;
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ppv-audio";
+    b.textContent = "🔊 Attiva l'audio";
+    b.style.cssText = "position:absolute;top:16px;right:16px;z-index:5;padding:12px 20px;border:0;border-radius:999px;" +
+      "background:#234b96;color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4);";
+    b.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var u = new URL(f.src);
+      u.searchParams.set("mute", "0");
+      u.searchParams.set("controls", "1");
+      u.searchParams.set("autoplay", "1");
+      if (!/autoplay/.test(f.allow)) f.allow = (f.allow ? f.allow + "; " : "") + "autoplay; encrypted-media; fullscreen";
+      f.allowFullscreen = true;
+      f.src = u.toString();
+      b.remove();
+    });
+    box.appendChild(b);
+  }
+
+  // Le schede sono dentro uno shadow DOM che il MutationObserver non vede: controllo periodico leggero.
+  setInterval(function () {
+    if (document.hidden || location.pathname.indexOf("/dettaglio/") !== 0) return;
+    var d = document.querySelectorAll("oto-detail");
+    for (var i = 0; i < d.length; i++) if (d[i].shadowRoot) video(d[i].shadowRoot, []).forEach(aggiungi);
+  }, 1500);
+})();
