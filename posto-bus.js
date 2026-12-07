@@ -77,10 +77,13 @@
 
 /* Pulsante "Attiva l'audio" sui video YouTube in testa alle schede (villaggi e viaggi).
    Il sito li fa partire in muto e senza comandi: al clic il video riparte dall'inizio
-   con l'audio e con i comandi di YouTube. */
+   con l'audio e con i comandi di YouTube.
+   Sulle schede in COPERTINA il video non parte da solo: si vede la copertina con il play di YouTube,
+   così chi lo preme sente l'audio e la visualizzazione può contare sul canale. */
 (function () {
   if (window.__ppvAudioVideo) return;
   window.__ppvAudioVideo = true;
+  var COPERTINA = /\/(47711|47714)\/?$/; // Otium, Bagamoyo
 
   function video(radice, trovati) {
     var nodi = radice.querySelectorAll("*");
@@ -90,6 +93,18 @@
       if (n.tagName === "IFRAME" && /youtube(-nocookie)?\.com\/embed\//.test(n.src) && /[?&]mute=1/.test(n.src)) trovati.push(n);
     }
     return trovati;
+  }
+
+  function copertina(f) {
+    var u = new URL(f.src);
+    u.searchParams.set("mute", "0");
+    u.searchParams.set("controls", "1");
+    u.searchParams.set("autoplay", "0");
+    u.searchParams.set("fs", "1");
+    u.searchParams.delete("loop");
+    u.searchParams.delete("playlist");
+    f.allowFullscreen = true;
+    f.src = u.toString();
   }
 
   function aggiungi(f) {
@@ -121,6 +136,6 @@
   setInterval(function () {
     if (document.hidden || location.pathname.indexOf("/dettaglio/") !== 0) return;
     var d = document.querySelectorAll("oto-detail");
-    for (var i = 0; i < d.length; i++) if (d[i].shadowRoot) video(d[i].shadowRoot, []).forEach(aggiungi);
+    for (var i = 0; i < d.length; i++) if (d[i].shadowRoot) video(d[i].shadowRoot, []).forEach(COPERTINA.test(location.pathname) ? copertina : aggiungi);
   }, 1500);
 })();
