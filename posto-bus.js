@@ -83,7 +83,7 @@
 (function () {
   if (window.__ppvAudioVideo) return;
   window.__ppvAudioVideo = true;
-  var COPERTINA = /\/(47711|47714)\/?$/; // Otium, Bagamoyo
+  var COPERTINA = /\/(47711|47714|47715)\/?$/; // Otium, Bagamoyo, Itaca Nausicaa
 
   function video(radice, trovati) {
     var nodi = radice.querySelectorAll("*");
