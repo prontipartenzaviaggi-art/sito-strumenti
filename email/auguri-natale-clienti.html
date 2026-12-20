@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La risposta pronta per il pranzo di Natale</title>
+</head>
+<body style="margin:0;padding:0;background:#eef3f6;font-family:Arial,Helvetica,sans-serif;color:#13232e;">
+<div style="display:none;max-height:0;overflow:hidden;">Quando ti chiedono "e quest'anno, novità?". E tanti auguri da tutti noi.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef3f6;">
+  <tr><td align="center" style="padding:24px 12px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:14px;overflow:hidden;">
+
+      <tr><td align="center" style="background:#0b5f7d;padding:20px 24px;color:#ffffff;font-size:20px;font-weight:bold;">Pronti Partenza Viaggi</td></tr>
+
+      <tr><td style="padding:28px 28px 0;font-size:16px;line-height:1.55;">
+        <p style="margin:0 0 14px;">Ciao{% if contact.NOME %} {{ contact.NOME }}{% endif %},</p>
+        <p style="margin:0 0 14px;">tra l'antipasto e il panettone, qualcuno ti chiederà: <b>"E allora, novità?"</b></p>
+        <p style="margin:0 0 14px;">Succede ogni anno. Di solito si risponde "tutto bene, le solite cose" e si passa la frutta secca.</p>
+        <p style="margin:0;">Quest'anno ti regalo una risposta migliore. Manca solo una parola, e quella la metti tu:</p>
+      </td></tr>
+
+      <tr><td style="padding:22px 28px 0;">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:2px dashed #e8a35c;background:#fff8ef;border-radius:12px;">
+          <tr><td colspan="2" style="padding:16px 20px 0;font-size:13px;font-weight:bold;color:#b5480f;">🎄 Carta d'imbarco 2027</td></tr>
+          <tr><td colspan="2" style="padding:10px 20px 4px;font-size:23px;line-height:1.35;font-weight:bold;">"Nel 2027 vado a ____________"</td></tr>
+          <tr>
+            <td width="50%" valign="top" style="padding:10px 8px 18px 20px;font-size:13px;line-height:1.5;color:#5d6e7b;">Passeggero<br><b style="font-size:16px;color:#13232e;">{{ contact.NOME | default : "Tu" }}</b></td>
+            <td width="50%" valign="top" style="padding:10px 20px 18px 8px;font-size:13px;line-height:1.5;color:#5d6e7b;">Bagaglio<br><b style="font-size:16px;color:#13232e;">Un desiderio, anche grande</b></td>
+          </tr>
+        </table>
+      </td></tr>
+
+      <tr><td style="padding:26px 28px 0;">
+        <p style="margin:0 0 14px;font-size:16px;line-height:1.55;"><b>Cosa ci scriveresti?</b> Tocca la risposta che ti somiglia: si apre WhatsApp, aggiungi il posto e ce la mandi.</p>
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+        <tr><td style="padding:0 0 10px;"><a href="https://wa.me/390899437919?text=Buon%20Natale%21%20Nel%202027%20vorrei%20un%20viaggio%20al%20mare.%20Ci%20penso%20da%20un%20po%27%3A%20" style="display:block;background:#f3f8fa;border:1px solid #b9d3de;border-radius:10px;padding:14px 16px;color:#0b5f7d;text-decoration:none;font-weight:bold;font-size:16px;line-height:1.35;">🏖️ Un mare in cui non fare niente</a></td></tr>
+        <tr><td style="padding:0 0 10px;"><a href="https://wa.me/390899437919?text=Buon%20Natale%21%20Nel%202027%20vorrei%20fare%20un%20viaggio%20lontano.%20Il%20mio%20sogno%20%C3%A8%3A%20" style="display:block;background:#f3f8fa;border:1px solid #b9d3de;border-radius:10px;padding:14px 16px;color:#0b5f7d;text-decoration:none;font-weight:bold;font-size:16px;line-height:1.35;">✈️ Un viaggio lontano, di quelli rimandati da anni</a></td></tr>
+        <tr><td style="padding:0 0 10px;"><a href="https://wa.me/390899437919?text=Buon%20Natale%21%20Nel%202027%20vorrei%20fare%20viaggi%20di%20un%20giorno%20e%20weekend.%20Mi%20piacerebbe%20vedere%3A%20" style="display:block;background:#f3f8fa;border:1px solid #b9d3de;border-radius:10px;padding:14px 16px;color:#0b5f7d;text-decoration:none;font-weight:bold;font-size:16px;line-height:1.35;">🚌 Viaggi di un giorno e weekend, spesso</a></td></tr>
+        <tr><td style="padding:0 0 10px;"><a href="https://wa.me/390899437919?text=Buon%20Natale%21%20Nel%202027%20vorrei%20partire%20da%20solo%2C%20ma%20in%20gruppo.%20Mi%20piacerebbe%20andare%20a%3A%20" style="display:block;background:#f3f8fa;border:1px solid #b9d3de;border-radius:10px;padding:14px 16px;color:#0b5f7d;text-decoration:none;font-weight:bold;font-size:16px;line-height:1.35;">🙋 Partire da solo, ma in compagnia</a></td></tr>
+        </table>
+        <p style="margin:6px 0 0;font-size:15px;line-height:1.55;color:#3b5163;">Non è una prenotazione e non ti impegna a niente. A noi serve per sapere dove portarti. Ti rispondiamo con calma, appena ci alziamo da tavola anche noi.</p>
+      </td></tr>
+
+      <tr><td style="padding:28px 28px 0;"><img src="https://prontipartenzaviaggi-art.github.io/sito-strumenti/email/auguri-marco-2026.jpg" alt="Marco Cassano ti ringrazia e ti augura buon Natale" width="544" style="width:100%;height:auto;display:block;border-radius:12px;"></td></tr>
+
+      <tr><td style="padding:20px 28px 28px;font-size:16px;line-height:1.55;">
+        <p style="margin:0 0 14px;">Se quest'anno hai viaggiato con noi, grazie della fiducia. Se ci hai solo chiesto un'informazione, grazie lo stesso: i viaggi cominciano quasi sempre così.</p>
+        <p style="margin:0 0 14px;">Ti auguro un Natale con le persone giuste a tavola e, per una volta, senza guardare l'orologio.</p>
+        <p style="margin:0;">Buon Natale, di cuore.<br><b>Marco Cassano</b> e tutta la squadra<br>Pronti Partenza Viaggi</p>
+      </td></tr>
+
+      <tr><td style="background:#f6f9fb;padding:16px 28px;font-size:12px;line-height:1.5;color:#5d6e7b;">
+        Ricevi questa mail perché sei cliente o hai chiesto informazioni a Pronti Partenza Viaggi.<br>
+        Pronti Partenza Viaggi s.r.l. · Corso Mazzini 111, Cava de' Tirreni (SA) · <a href="https://www.prontipartenzaviaggi.com" style="color:#0b5f7d;">prontipartenzaviaggi.com</a><br>
+        <a href="{{ unsubscribe }}" style="color:#5d6e7b;">Non vuoi più ricevere le nostre mail? Disiscriviti qui</a>
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>
